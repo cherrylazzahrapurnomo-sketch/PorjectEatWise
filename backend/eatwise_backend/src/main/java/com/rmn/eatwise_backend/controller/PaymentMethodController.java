@@ -3,6 +3,7 @@ package com.rmn.eatwise_backend.controller;
 
 import com.rmn.eatwise_backend.entity.PaymentMethod;
 import com.rmn.eatwise_backend.service.PaymentMethodService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -40,8 +41,8 @@ public class PaymentMethodController {
     }
 
     @DeleteMapping("/{id}")
-    public String delete(@PathVariable Integer id) {
+    public ResponseEntity<Void> delete(@PathVariable Integer id) {
         service.delete(id);
-        return "Payment Method deleted successfully";
+        return ResponseEntity.noContent().build();
     }
 }

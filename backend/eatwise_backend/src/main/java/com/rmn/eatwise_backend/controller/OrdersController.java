@@ -3,9 +3,9 @@ package com.rmn.eatwise_backend.controller;
 
 import com.rmn.eatwise_backend.entity.Orders;
 import com.rmn.eatwise_backend.service.OrdersService;
-import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
+
 import java.util.List;
 
 @RestController
@@ -25,15 +25,7 @@ public class OrdersController {
 
     @GetMapping("/{id}")
     public Orders getById(@PathVariable Integer id) {
-        Orders order = service.getById(id);
-
-        if (order == null) {
-            throw new ResponseStatusException(
-                HttpStatus.NOT_FOUND, "Order not found"
-            );
-        }
-
-        return order;
+        return service.getById(id);
     }
 
     @PostMapping
@@ -42,13 +34,15 @@ public class OrdersController {
     }
 
     @PutMapping("/{id}")
-    public Orders update(@PathVariable Integer id, @RequestBody Orders orders) {
+    public Orders update(
+            @PathVariable Integer id,
+            @RequestBody Orders orders) {
         return service.update(id, orders);
     }
 
     @DeleteMapping("/{id}")
-    public String delete(@PathVariable Integer id) {
+    public ResponseEntity<Void> delete(@PathVariable Integer id) {
         service.delete(id);
-        return "Order deleted successfully";
+        return ResponseEntity.noContent().build();
     }
 }

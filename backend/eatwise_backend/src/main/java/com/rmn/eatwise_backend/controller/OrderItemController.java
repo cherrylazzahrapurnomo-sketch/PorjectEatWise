@@ -3,7 +3,9 @@ package com.rmn.eatwise_backend.controller;
 
 import com.rmn.eatwise_backend.entity.OrderItem;
 import com.rmn.eatwise_backend.service.OrderItemService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 
 @RestController
@@ -32,13 +34,15 @@ public class OrderItemController {
     }
 
     @PutMapping("/{id}")
-    public OrderItem update(@PathVariable Integer id, @RequestBody OrderItem orderItem) {
+    public OrderItem update(
+            @PathVariable Integer id,
+            @RequestBody OrderItem orderItem) {
         return service.update(id, orderItem);
     }
 
     @DeleteMapping("/{id}")
-    public String delete(@PathVariable Integer id) {
+    public ResponseEntity<Void> delete(@PathVariable Integer id) {
         service.delete(id);
-        return "Order Item deleted successfully";
+        return ResponseEntity.noContent().build();
     }
 }
